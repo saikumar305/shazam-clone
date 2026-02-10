@@ -1,8 +1,10 @@
 import os
 from app.db.init_db import init_db
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from app.routers.ingest import router as ingest_router
 from app.routers.identify import router as identify_router
+from app.routers.stats import router as stats_router
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -12,8 +14,19 @@ app = FastAPI(
     description="A music recognition API similar to Shazam.",
     version="1.0.0",
 )
+
+# Enable CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # In production, replace with specific origins
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(ingest_router)
 app.include_router(identify_router)
+app.include_router(stats_router)
 
 
 @app.on_event("startup")

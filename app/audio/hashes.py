@@ -8,7 +8,8 @@ def generate_hashes(peaks):
     Input: list of (time, freq)
     Output: list of (hash, time_offset)
     """
-
+    print(
+        f"   Creating combinatorial hashes (fan_out={FAN_OUT}, dt_range=[{MIN_DT}, {MAX_DT}])...")
     hashes = []
 
     for i in range(len(peaks)):

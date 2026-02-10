@@ -18,9 +18,17 @@ def trim_silence(audio: np.ndarray, top_db: int = 30):
 
 
 def canonicalize_audio(audio: np.ndarray):
+    print(f"   Loading audio file...")
     audio, sr = load_audio(audio)
+    print(f"   Loaded: {len(audio)} samples at {sr} Hz")
+
+    print(f"   Normalizing audio...")
     audio = normalize_audio(audio)
+
+    print(f"   Trimming silence...")
+    original_length = len(audio)
     audio = trim_silence(audio)
+    print(f"   Trimmed: {original_length} → {len(audio)} samples")
 
     return {
         "audio": audio.astype(np.float32),

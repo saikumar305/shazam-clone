@@ -6,9 +6,11 @@ MIN_DB = -30
 
 
 def find_peaks(spectrogram: np.ndarray):
-
+    print(
+        f"   Applying maximum filter (neighborhood={PEAK_NEIGHBORHOOD_SIZE})...")
     local_max = maximum_filter(spectrogram, size=PEAK_NEIGHBORHOOD_SIZE)
 
+    print(f"   Identifying peaks (min_db={MIN_DB})...")
     peaks_mask = spectrogram == local_max
     peaks_mask &= spectrogram >= MIN_DB
 

@@ -42,3 +42,25 @@ def fetch_fingerprints_by_hashes(hashes):
                 (hashes,)
             )
             return cur.fetchall()
+
+
+def fetch_song_by_id(song_id):
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT id, title, artist, duration
+                FROM songs
+                WHERE id = %s
+                """,
+                (song_id,)
+            )
+            return cur.fetchone()
+
+
+def get_total_songs_count():
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT COUNT(*) FROM songs")
+            result = cur.fetchone()
+            return result[0] if result else 0
